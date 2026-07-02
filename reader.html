@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baca - Komik Erka: Pengunjung dari Dimensi Lain</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Roboto+Slab"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/spectrum/1.8.0/spectrum.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/style/style.css" />
+    <style>
+      body {
+        background-color: #121212;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="reader-header" id="header">
+      <a href="index.html" class="back-btn">
+        <span>❮ Kembali</span>
+      </a>
+      <div class="chapter-info">
+        <h1>Chapter 5: Pengunjung dari Dimensi Lain</h1>
+        <p>Komik Erka</p>
+      </div>
+    </header>
+
+    <main class="comic-container">
+      <img src="src/dist/1.png" alt="Panel 1" class="comic-panel" />
+      <img src="src/dist/2.png" alt="Panel 2" class="comic-panel" />
+      <img src="src/dist/3.png" alt="Panel 3" class="comic-panel" />
+      <img src="src/dist/4.png" alt="Panel 4" class="comic-panel" />
+    </main>
+
+    <nav class="reader-nav">
+      <a href="#" class="nav-btn">❮ Previous</a>
+      <a href="#" class="nav-btn disabled">Next ❯</a>
+    </nav>
+
+    <script>
+      const header = document.getElementById("header");
+
+      window.addEventListener("scroll", () => {
+        const scrollPosition = window.scrollY; // Posisi scroll saat ini
+        const windowHeight = window.innerHeight; // Tinggi layar perangkat
+        const bodyHeight = document.body.offsetHeight; // Total tinggi keseluruhan halaman web
+
+        // 1. Cek apakah user ada di paling atas (toleransi 10px)
+        const isAtTop = scrollPosition <= 10;
+
+        // 2. Cek apakah user sudah mencapai akhir halaman
+        // Menggunakan toleransi 50px agar header muncul tepat sebelum mentok
+        const isAtBottom = windowHeight + scrollPosition >= bodyHeight - 50;
+
+        if (isAtTop || isAtBottom) {
+          // Jika di paling atas ATAU paling bawah, munculkan header
+          header.classList.remove("reader-header--hidden");
+        } else {
+          // Jika sedang membaca di tengah-tengah, sembunyikan header
+          header.classList.add("reader-header--hidden");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -4,341 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Komik Erka</title>
-    <style>
-      /* === RESET & VARIABEL DASAR === */
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      }
-
-      body {
-        background-color: #ffffff;
-        color: #333;
-      }
-
-      .hero-section {
-        position: relative;
-        background-image: url("src/img/background.png");
-        background-size: cover;
-        height: 700px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        overflow: hidden;
-      }
-
-      .header-top {
-        position: absolute;
-        top: 20px;
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 40px;
-      }
-
-      .logo-small {
-        width: 70px;
-        height: 70px;
-      }
-
-      .contact-btn {
-        background-color: #000;
-        color: #fff;
-        padding: 10px 20px;
-        height: auto;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: bold;
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .hero-banner {
-        max-width: 800px;
-        width: 100%;
-        height: 250px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        /* Hapus baris di bawah dan ganti tag <img> di HTML jika banner sudah jadi gambar utuh */
-      }
-
-      .hero-banner img {
-        max-width: 170%;
-        max-height: 170%;
-        object-fit: contain;
-      }
-
-      .separator {
-        position: absolute;
-        bottom: 0;
-        object-fit: cover;
-      }
-
-      /* === BAGIAN ABOUT (TENTANG KOMIK) === */
-      .about-section {
-        max-width: 900px;
-        margin: 60px auto;
-        display: flex;
-        gap: 40px;
-        align-items: center;
-        padding: 0 20px;
-      }
-
-      .about-logo {
-        flex: 1;
-      }
-
-      .about-logo img {
-        width: 100%;
-        max-width: 300px;
-        display: block;
-      }
-
-      .about-text {
-        flex: 2;
-      }
-
-      .about-text h2 {
-        font-size: 20px;
-        margin-bottom: 15px;
-        color: #000;
-      }
-
-      .about-text p {
-        font-size: 14px;
-        line-height: 1.6;
-        color: #555;
-      }
-
-      /* === BAGIAN DAFTAR CHAPTER === */
-      .chapters-section {
-        max-width: 900px;
-        margin: 40px auto;
-        padding: 0 20px;
-      }
-
-      .chapters-section h2 {
-        font-size: 20px;
-        margin-bottom: 20px;
-        color: #000;
-      }
-
-      .chapter-list {
-        border: 1px solid #ccc;
-        border-radius: 4px;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .chapter-item {
-        display: flex;
-        align-items: center;
-        padding: 15px 20px;
-        border-bottom: 1px solid #ccc;
-      }
-
-      .chapter-item:last-child {
-        border-bottom: none;
-      }
-
-      .chapter-thumb {
-        width: 60px;
-        height: 60px;
-        background-color: #e0e0e0;
-        border-radius: 4px;
-        margin-right: 20px;
-        flex-shrink: 0;
-      }
-
-      .chapter-title {
-        flex: 1;
-        font-weight: bold;
-        font-size: 15px;
-        color: #222;
-      }
-
-      .chapter-date {
-        font-size: 13px;
-        color: #666;
-        margin-right: 30px;
-      }
-
-      .chapter-number {
-        font-weight: bold;
-        font-size: 16px;
-      }
-
-      /* === PAGINATION === */
-      .pagination {
-        display: flex;
-        justify-content: center;
-        margin: 30px 0 60px 0;
-        gap: 10px;
-      }
-
-      .page-num {
-        width: 25px;
-        height: 25px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        background-color: #e0e0e0;
-        color: #333;
-        text-decoration: none;
-        font-size: 12px;
-        font-weight: bold;
-      }
-
-      .page-num.active {
-        background-color: #5c4d4d;
-        color: #fff;
-      }
-
-      /* Footer */
-      .site-footer {
-        background-color: #1e293b;
-        color: #f8fafc;
-        padding: 40px 20px 20px 20px;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        width: 100%;
-        margin-top: 50px;
-      }
-
-      .footer-container {
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .footer-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 20px;
-      }
-
-      .footer-logo img {
-        max-height: 50px;
-        display: block;
-        object-fit: contain;
-      }
-
-      .footer-social {
-        display: flex;
-        gap: 12px;
-      }
-
-      .social-link {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background-color: rgba(255, 255, 255, 0.08);
-        color: #f8fafc;
-        text-decoration: none;
-        font-size: 18px;
-        transition: all 0.3s ease;
-      }
-
-      .social-link:hover {
-        transform: translateY(-4px);
-        color: #ffffff;
-      }
-
-      .social-link.facebook:hover {
-        background-color: #1877f2;
-      }
-
-      .social-link.instagram:hover {
-        background: radial-gradient(
-          circle at 30% 107%,
-          #fdf497 0%,
-          #fdf497 5%,
-          #fd5949 45%,
-          #d6249f 60%,
-          #285aeb 90%
-        );
-      }
-
-      .social-link.tiktok:hover {
-        background-color: #000000;
-      }
-
-      .social-link.youtube:hover {
-        background-color: #ff0000;
-      }
-
-      .social-link.linkedin:hover {
-        background-color: #0077b5;
-      }
-
-      .footer-divider {
-        border: 0;
-        height: 1px;
-        background-color: rgba(255, 255, 255, 0.1);
-        margin: 25px 0;
-      }
-
-      .footer-bottom {
-        text-align: center;
-        font-size: 14px;
-        color: #94a3b8;
-      }
-
-      /* Responsif untuk layar kecil */
-      @media (max-width: 768px) {
-        .about-section {
-          flex-direction: column;
-          text-align: center;
-        }
-        .chapter-item {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 10px;
-        }
-        .chapter-date {
-          margin-right: 0;
-        }
-        .chapter-number {
-          align-self: flex-end;
-        }
-        .footer-content {
-          flex-direction: column;
-          text-align: center;
-        }
-
-        .footer-social {
-          justify-content: center;
-        }
-      }
-    </style>
+    <!-- style -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Roboto+Slab"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/spectrum/1.8.0/spectrum.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="src/style/style.css" />
   </head>
   <body>
     <header class="hero-section">
       <div class="header-top">
-        <img class="logo-small" src="src/img/logo.png" alt="" />
+        <img class="logo-small" src="src/img/b&w-logo.png" alt="" />
         <a href="#" class="contact-btn">Contact Us</a>
       </div>
       <div class="hero-banner">
-        <img src="src/img/landscape-logo.png" alt="Banner Komik Erka" />
+        <img src="src/img/colorfull-logo.png" alt="Banner Komik Erka1" />
+        <img src="src/img/colorfull-text-logo.png" alt="Banner Komik Erka2" />
       </div>
       <img class="separator" src="src/img/separator_hair.webp" alt="" />
     </header>
 
     <section class="about-section">
       <div class="about-logo">
-        <img src="src/img/text-logo.png" alt="Logo Komik Erka" />
+        <img src="src/img/b&w-text-logo.png" alt="Logo Komik Erka" />
       </div>
       <div class="about-text">
         <h2>Komik Erka</h2>
@@ -372,7 +69,10 @@
       <div class="footer-container">
         <div class="footer-content">
           <div class="footer-logo">
-            <img src="src/img/rk-logo-landscape.png" alt="Logo Ruang Kreatif" />
+            <img
+              src="https://my.ruangkreatif.com/wp-content/uploads/2024/04/rk-green.png"
+              alt="Logo Ruang Kreatif"
+            />
           </div>
 
           <div class="footer-social">
@@ -485,12 +185,14 @@
         chapterList.innerHTML = pageChapters
           .map(
             (chapter) => `
-              <div class="chapter-item">
-                <div class="chapter-thumb"></div>
-                <div class="chapter-title">${chapter.title}</div>
-                <div class="chapter-date">${chapter.date}</div>
-                <div class="chapter-number">#${chapter.number}</div>
-              </div>
+              <a href="reader.html" class="chapter-item-link">
+                <div class="chapter-item">
+                  <div class="chapter-thumb"></div>
+                  <div class="chapter-title">${chapter.title}</div>
+                  <div class="chapter-date">${chapter.date}</div>
+                  <div class="chapter-number">#${chapter.number}</div>
+                </div>
+              </a>
             `,
           )
           .join("");
